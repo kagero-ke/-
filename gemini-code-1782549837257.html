@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEITO WATANABE - Portfolio</title>
+    <style>
+        /* ==========================================
+           1. CSS Variables & Reset
+        ========================================== */
+        :root {
+            --c-main: #e07a30;
+            --c-bg-top: #111111;
+            --c-bg-profile: #1a1a1a;
+            --c-bg-works: #222222;
+            --c-bg-service: #1e1e1e;
+            --c-text-white: #ffffff;
+            --c-text-light: #cccccc;
+            --c-text-muted: #888888;
+            --c-text-dark: #444444;
+            --c-border-light: #333333;
+            --c-border-dark: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* 外部フォントに依存しない、美しい日本語システムフォント指定 */
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            font-feature-settings: "palt";
+            background-color: var(--c-bg-top);
+            color: var(--c-text-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ==========================================
+           2. Common Utilities & Layouts
+        ========================================== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 6rem;
+            }
+        }
+
+        .title-huge {
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 900;
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+
+        .title-section {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.05em;
+        }
+
+        .text-accent {
+            color: var(--c-main);
+        }
+
+        .label-small {
+            color: var(--c-main);
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* JS用 アニメーションクラス */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           3. Sections
+        ========================================== */
+        
+        /* --- HEADER (TOP) --- */
+        .header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            background-color: var(--c-bg-top);
+        }
+        
+        .header-tag {
+            position: absolute;
+            top: 3rem;
+            left: 2rem;
+        }
+        @media (min-width: 768px) {
+            .header-tag { left: 6rem; }
+        }
+        .header-tag .line {
+            width: 3rem;
+            height: 2px;
+            background-color: var(--c-main);
+            margin-bottom: 1rem;
+        }
+
+        .header-content {
+            margin-top: 5rem;
+        }
+        .header-subtitle {
+            color: var(--c-text-muted);
+            letter-spacing: 0.2em;
+            font-size: clamp(0.75rem, 2vw, 1rem);
+            margin-bottom: 1.5rem;
+            margin-left: 0.5rem;
+        }
+        .header-name {
+            display: block;
+        }
+        .header-name:nth-child(2) {
+            margin-left: 3rem;
+            color: #e0e0e0;
+        }
+        @media (min-width: 768px) {
+            .header-name:nth-child(2) { margin-left: 8rem; }
+        }
+        .header-name-jp {
+            color: #666666;
+            margin-top: 2rem;
+            font-size: 1.25rem;
+            letter-spacing: 0.5em;
+            font-weight: bold;
+            margin-left: 3rem;
+        }
+        @media (min-width: 768px) {
+            .header-name-jp { margin-left: 8rem; }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 3rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        @media (min-width: 768px) {
+            .scroll-down { right: 6rem; }
+        }
+        .scroll-down span {
+            color: var(--c-text-dark);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            transform: rotate(90deg);
+            transform-origin: right;
+            margin-bottom: 4rem;
+        }
+        .scroll-down .line {
+            width: 1px;
+            height: 6rem;
+            background-color: var(--c-text-dark);
+        }
+
+        /* --- PROFILE & SKILL --- */
+        .sec-profile {
+            background-color: var(--c-bg-profile);
+            padding: 8rem 0;
+            border-top: 1px solid var(--c-border-dark);
+        }
+        .profile-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+        @media (min-width: 768px) {
+            .profile-flex {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+            .profile-left { width: 40%; }
+            .profile-right { width: 50%; padding-top: 8rem; }
+        }
+        
+        .profile-title span { color: var(--c-text-dark); }
+        .profile-text {
+            color: var(--c-text-light);
+            line-height: 2.2;
+            letter-spacing: 0.05em;
+            font-weight: 300;
+            margin-bottom: 5rem;
+        }
+
+        .skill-block {
+            border-top: 1px solid var(--c-border-light);
+            padding-top: 2rem;
+            margin-bottom: 3rem;
+        }
+        .skill-block h4 {
+            font-size: 1.25rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .skill-list li {
+            border: 1px solid var(--c-text-dark);
+            color: #aaaaaa;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+        }
+        .tools-list {
+            display: flex;
+            gap: 2rem;
+        }
+        .tools-list span {
+            color: var(--c-main);
+            font-size: 1.875rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+        }
+
+        /* --- WORKS (Filmstrip) --- */
+        .sec-works {
+            background-color: var(--c-bg-works);
+            padding: 8rem 0;
+            border-top: 1px solid #2a2a2a;
+            position: relative;
+        }
+        .works-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+        }
+        .works-header span { color: #555555; }
+        .swipe-text {
+            color: var(--c-text-muted);
+            font-size: 0.875rem;
+            letter-spacing: 0.2em;
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .swipe-text { display: block; }
+        }
+
+        .filmstrip-wrap {
+            background-color: var(--c-bg-top);
+            padding: 3rem 0;
+            position: relative;
+        }
+        /* フィルムの穴 */
+        .filmstrip-wrap::before, .filmstrip-wrap::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background-image: radial-gradient(circle at 16px 10px, #111111 4px, transparent 5px);
+            background-size: 32px 20px;
+            z-index: 10;
+        }
+        .filmstrip-wrap::before { top: 0; }
+        .filmstrip-wrap::after { bottom: 0; }
+
+        .film-scroll {
+            display: flex;
+            gap: 3rem;
+            overflow-x: auto;
+            padding: 0 2rem 2rem;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE and Edge */
+        }
+        .film-scroll::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .work-item {
+            scroll-snap-align: center;
+            flex-shrink: 0;
+            width: 280px;
+            height: 500px;
+            background-color: var(--c-bg-profile);
+            border: 1px solid var(--c-border-light);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            cursor: pointer;
+        }
+        @media (min-width: 768px) {
+            .work-item { width: 320px; height: 570px; }
+            .film-scroll { padding: 0 6rem 2rem; }
+        }
+        
+        .work-bg {
+            position: absolute;
+            inset: 0;
+            background-color: #2a2a2a; /* ダミー画像用背景 */
+            transition: transform 0.7s ease;
+            z-index: 0;
+        }
+        .work-item:nth-child(even) .work-bg { background-color: #333333; }
+        .work-item:hover .work-bg { transform: scale(1.05); }
+
+        .work-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(17,17,17,1) 0%, rgba(17,17,17,0) 60%);
+            z-index: 1;
+        }
+
+        .work-content {
+            position: relative;
+            z-index: 2;
+        }
+        .work-category {
+            display: block;
+            color: var(--c-main);
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.75rem;
+        }
+        .work-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        .work-desc {
+            color: #aaaaaa;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            line-height: 1.6;
+        }
+        .work-spacer {
+            scroll-snap-align: center;
+            flex-shrink: 0;
+            width: 20px;
+        }
+        @media (min-width: 768px) {
+            .work-spacer { width: 80px; }
+        }
+
+        /* --- SERVICE --- */
+        .sec-service {
+            background-color: var(--c-bg-service);
+            padding: 8rem 0;
+        }
+        .service-header {
+            text-align: right;
+            margin-bottom: 6rem;
+        }
+        .service-header span { color: var(--c-text-dark); }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8rem;
+        }
+        .service-step {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .service-step {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 6rem;
+            }
+            .service-step.reverse {
+                flex-direction: row-reverse;
+            }
+        }
+
+        .step-number {
+            font-size: clamp(6rem, 15vw, 12rem);
+            font-weight: 900;
+            color: var(--c-border-light);
+            position: absolute;
+            top: -3rem;
+            left: 0;
+            line-height: 1;
+            z-index: 0;
+        }
+        @media (min-width: 768px) {
+            .step-number { top: -6rem; }
+            .service-step.reverse .step-number { left: auto; right: 0; }
+        }
+
+        .step-title-wrap {
+            position: relative;
+            z-index: 1;
+            padding-top: 1rem;
+        }
+        @media (min-width: 768px) {
+            .step-title-wrap { width: 33.333%; }
+            .service-step:not(.reverse) .step-title-wrap { padding-left: 2rem; }
+            .service-step.reverse .step-title-wrap { text-align: right; padding-right: 2rem; }
+        }
+        .step-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .step-desc {
+            position: relative;
+            z-index: 1;
+            color: #bbbbbb;
+            line-height: 2;
+            letter-spacing: 0.05em;
+            font-weight: 300;
+        }
+        @media (min-width: 768px) {
+            .step-desc { width: 50%; margin-top: 4rem; }
+            .service-step.reverse .step-desc { text-align: left; }
+        }
+
+        /* --- FOOTER & CONTACT --- */
+        .footer {
+            background-color: var(--c-bg-top);
+            padding: 8rem 0 3rem;
+            border-top: 1px solid var(--c-border-dark);
+            text-align: center;
+        }
+        
+        .contact-email {
+            display: inline-block;
+            color: var(--c-text-white);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin: 1.5rem 0 3rem;
+            transition: color 0.3s ease;
+        }
+        .contact-email:hover { color: var(--c-main); }
+
+        .sns-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 8rem;
+        }
+        .sns-links a {
+            color: var(--c-text-muted);
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+        .sns-links a:hover { color: var(--c-text-white); }
+
+        .thanks-text {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            opacity: 0.9;
+            line-height: 1;
+        }
+
+        .copyright {
+            color: #555555;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP (メインビジュアル) -->
+    <header class="header container">
+        <div class="header-tag fade-in">
+            <div class="line"></div>
+            <p class="label-small">Portfolio</p>
+        </div>
+        
+        <div class="header-content fade-in">
+            <p class="header-subtitle">
+                INSTAGRAM MANAGEMENT / SHORT VIDEO CREATOR
+            </p>
+            <h1 class="title-huge">
+                <span class="header-name">Keito</span>
+                <span class="header-name">Watanabe</span>
+            </h1>
+            <p class="header-name-jp">渡邊 啓斗</p>
+        </div>
+        
+        <div class="scroll-down fade-in">
+            <span>SCROLL DOWN</span>
+            <div class="line"></div>
+        </div>
+    </header>
+
+    <!-- 2. PROFILE & SKILL -->
+    <section class="sec-profile">
+        <div class="container profile-flex">
+            
+            <div class="profile-left fade-in">
+                <h2 class="title-section profile-title">
+                    PRO<br><span>FILE</span>
+                </h2>
+                <p class="label-small" style="margin-top: 0.5rem;">&amp; SKILLS</p>
+            </div>
+
+            <div class="profile-right fade-in">
+                <p class="profile-text">
+                    SNSのアルゴリズムとトレンドを熟知し、クライアントのブランド価値を最大化するInstagram運用・ショート動画クリエイター。<br><br>
+                    単なる「バズ」を狙うのではなく、ターゲット層のインサイトを突いた論理的なアカウント設計と、ユーザーの視覚・感情に訴えかける洗練された動画編集を掛け合わせ、確実なファン化とコンバージョン（集客・売上）に繋げます。
+                </p>
+
+                <!-- SKILL SET -->
+                <div class="skill-block">
+                    <h4 class="label-small" style="color: var(--c-text-white);">SERVICES / SKILLS</h4>
+                    <ul class="skill-list">
+                        <li>Instagram運用全般</li>
+                        <li>コンセプト設計</li>
+                        <li>競合リサーチ</li>
+                        <li>投稿案の提案</li>
+                        <li>ショート動画制作</li>
+                        <li>ライティング</li>
+                        <li>デザイン制作</li>
+                    </ul>
+                </div>
+
+                <!-- TOOLS -->
+                <div class="skill-block">
+                    <h4 class="label-small" style="color: var(--c-text-white);">TOOLS</h4>
+                    <div class="tools-list">
+                        <span>CapCut</span>
+                        <span>Canva</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WORKS (フィルムストリップ風) -->
+    <section class="sec-works">
+        <div class="container works-header fade-in">
+            <h2 class="title-section">
+                WOR<br><span>KS</span>
+            </h2>
+            <p class="swipe-text">SWIPE TO EXPLORE &#8594;</p>
+        </div>
+
+        <div class="filmstrip-wrap fade-in">
+            <div class="film-scroll">
+                
+                <!-- Work 1 -->
+                <article class="work-item">
+                    <!-- 画像差し替え時は以下の work-bg に背景画像を設定するか imgタグ を配置 -->
+                    <div class="work-bg"></div>
+                    <div class="work-gradient"></div>
+                    <div class="work-content">
+                        <span class="work-category">SHORT VIDEO</span>
+                        <h3 class="work-title">美容クリニック<br>集客用リール動画</h3>
+                        <p class="work-desc">再生回数100万回突破。ターゲット層に刺さるテンポ感とテロップデザイン。</p>
+                    </div>
+                </article>
+
+                <!-- Work 2 -->
+                <article class="work-item">
+                    <div class="work-bg"></div>
+                    <div class="work-gradient"></div>
+                    <div class="work-content">
+                        <span class="work-category">INSTAGRAM FEED</span>
+                        <h3 class="work-title">メンズコスメ<br>フィード投稿デザイン</h3>
+                        <p class="work-desc">保存率15%を達成した、情報を整理し視覚的に魅せるマガジン風デザイン。</p>
+                    </div>
+                </article>
+
+                <!-- Work 3 -->
+                <article class="work-item">
+                    <div class="work-bg"></div>
+                    <div class="work-gradient"></div>
+                    <div class="work-content">
+                        <span class="work-category">SHORT VIDEO</span>
+                        <h3 class="work-title">飲食店PR<br>シズル感特化動画</h3>
+                        <p class="work-desc">店舗への来店誘導を目的とした、視覚と聴覚を刺激する構成。</p>
+                    </div>
+                </article>
+
+                <!-- Work 4 -->
+                <article class="work-item">
+                    <div class="work-bg"></div>
+                    <div class="work-gradient"></div>
+                    <div class="work-content">
+                        <span class="work-category">TOTAL MANAGEMENT</span>
+                        <h3 class="work-title">アパレルブランド<br>アカウント全体設計</h3>
+                        <p class="work-desc">世界観の統一と、ファン化を促進するストーリーズ運用の仕組み化。</p>
+                    </div>
+                </article>
+
+                <div class="work-spacer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICE -->
+    <section class="sec-service">
+        <div class="container">
+            <div class="service-header fade-in">
+                <h2 class="title-section">
+                    SER<br><span>VICE</span>
+                </h2>
+            </div>
+
+            <div class="service-list">
+                <!-- STEP 01 -->
+                <div class="service-step fade-in">
+                    <div class="step-number">01</div>
+                    <div class="step-title-wrap">
+                        <h3 class="step-title">アカウント設計</h3>
+                        <p class="label-small">Concept &amp; Strategy</p>
+                    </div>
+                    <div class="step-desc">
+                        <p>目的・ゴール設定、発信ジャンルの確定、世界観（トーン＆マナー）の構築からターゲットの緻密な設定まで。伸びるアカウントの土台となる「誰に・何を・どう伝えるか」の戦略を、ロジカルに設計します。</p>
+                    </div>
+                </div>
+
+                <!-- STEP 02 (反転) -->
+                <div class="service-step reverse fade-in">
+                    <div class="step-number">02</div>
+                    <div class="step-title-wrap">
+                        <h3 class="step-title">分析・改善</h3>
+                        <p class="label-small">Analysis &amp; Growth</p>
+                    </div>
+                    <div class="step-desc">
+                        <p>競合リサーチによる事前調査の徹底と、運用開始後のインサイト（データ）分析。リーチ数、保存率、ホーム率などの数値を客観的に捉え、勘に頼らないデータドリブンな改善策を継続的に打ち出し、アカウントを成長させます。</p>
+                    </div>
+                </div>
+
+                <!-- STEP 03 -->
+                <div class="service-step fade-in">
+                    <div class="step-number">03</div>
+                    <div class="step-title-wrap">
+                        <h3 class="step-title">動画・コンテンツ制作</h3>
+                        <p class="label-small">Production</p>
+                    </div>
+                    <div class="step-desc">
+                        <p>最初の1秒で視線を奪うショート動画の構成・編集から、マガジン感覚で読ませるフィード投稿の画像デザインまで。CanvaやCapCutを駆使し、ブランドの魅力を最大限に引き出すクリエイティブをワンストップで制作します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT & FOOTER -->
+    <footer class="footer">
+        <div class="container fade-in">
+            <p class="label-small">Contact</p>
+            
+            <a href="mailto:contact@example.com" class="contact-email">
+                contact@example.com
+            </a>
+
+            <div class="sns-links">
+                <a href="#">INSTAGRAM</a>
+                <a href="#">TIKTOK</a>
+                <a href="#">X (TWITTER)</a>
+            </div>
+
+            <h2 class="thanks-text">THANK YOU</h2>
+            <p class="copyright">&copy; 2026 KEITO WATANABE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript (スクロール時のフェードイン制御用) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // 一度表示されたら監視を解除する
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
